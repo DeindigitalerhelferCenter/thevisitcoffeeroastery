@@ -156,6 +156,10 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
       });
     }
 
+    // ChatGLM-Bilder der alten Seite -> lokale Kopien (Links laufen ab)
+    const LOCAL = ['0d26cb5b', '0f0c31f3', '7ff9acfc', '8682f8b4', '9e9e5d60'];
+    $$('img').forEach(im => { const m = (im.getAttribute('src') || '').match(/chatglm\.cn\/files\/([0-9a-f]{8})/); if (m && LOCAL.includes(m[1])) im.src = `/assets/img/web-${m[1]}.webp`; });
+
     // Slider-Bilder
     if (Array.isArray(imgs.hero)) $$('#slider .slide img').forEach((im, i) => { if (imgs.hero[i]) { im.src = imgs.hero[i]; im.removeAttribute('data-tvfb'); } });
     // Über-uns-Bild
@@ -218,10 +222,10 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
     const cont = $('#contact');
     if (cont) {
       $$('.text-center', cont).forEach(tile => {
-        const val = $('div.text-sm', tile); if (!val) return;
+        const val = $(':scope > div.text-sm', tile); if (!val) return;
         const v = val.textContent.trim();
         const label = val.previousElementSibling;
-        if (/XXX/.test(v) || v === (tile.dataset.tvPhone || '')) {
+        if (/XXX/.test(v) || tile.dataset.tvPhone) {
           if (C.phone) { val.innerHTML = `<a href="tel:${esc(C.phone.replace(/[^\d+]/g, ''))}" class="hover:text-gd">${esc(C.phone)}</a>`; tile.dataset.tvPhone = C.phone; }
           else if (C.reserveEmail) { if (label) label.textContent = t('reserve'); val.innerHTML = `<a href="mailto:${esc(C.reserveEmail)}" class="hover:text-gd break-all">${esc(C.reserveEmail)}</a>`; tile.dataset.tvPhone = C.reserveEmail; }
         } else if (/@.+\./.test(v) && !v.startsWith('@')) {
@@ -302,7 +306,7 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
       const map = sec.map !== false ? `<div class="rounded-2xl overflow-hidden shadow-xl aspect-[4/3] bg-dk-cd"><button type="button" class="tv-vfacade group relative w-full h-full overflow-hidden" data-src="https://www.google.com/maps?q=${q}&output=embed"><img src="${esc((site.images || {}).location || '/assets/img/tv-043.webp')}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50"><span class="relative z-10 flex flex-col items-center justify-center h-full gap-2 text-white px-4 text-center">${svg('google', 'w-12 h-12 text-gd')}<span class="text-xs font-semibold tracking-wider uppercase" data-tvl="map">${esc(t('map'))}</span><span class="text-[10px] text-white/70">Google Maps · ${esc(t('extNote'))}</span></span></button></div>` : '';
       const s = mk('oeffnungszeiten', 'py-20 md:py-24 bg-wa relative overflow-hidden', `<div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-10 items-center">
 <div class="rv"><div class="flex items-center gap-2 text-gd mb-3">${svg('clock', 'w-5 h-5')}<span class="text-[10px] tracking-[.3em] uppercase font-bold" data-tvl="hours">${esc(t('hours'))}</span></div>
-<h2 class="font-display text-3xl md:text-4xl font-bold text-br dark:text-cr mb-6">${esc(C.address || '')}</h2><div class="mb-7">${lines}</div>
+<h2 class="font-display text-3xl md:text-4xl font-bold text-br dark:text-cr mb-2" data-tvl="hours">${esc(t('hours'))}</h2><p class="text-sm text-br-l dark:text-dk-mt mb-6">${esc(C.address || '')}</p><div class="mb-7">${lines}</div>
 <div class="flex flex-wrap gap-3"><a href="${esc(C.mapsUrl || '#')}" target="_blank" rel="noopener" class="b3d glow bg-br dark:bg-gd text-cr dark:text-dk-bg px-7 py-3 rounded-full text-[11px] tracking-[.1em] uppercase font-bold min-h-[44px] inline-flex items-center gap-2">${svg('google', 'w-4 h-4')}<span data-tvl="route">${esc(t('route'))}</span></a>
 ${C.reserveEmail ? `<a href="mailto:${esc(C.reserveEmail)}" class="border border-gd/35 text-gd px-6 py-3 rounded-full text-[11px] tracking-[.1em] uppercase font-bold min-h-[44px] inline-flex items-center gap-2"><span data-tvl="reserve">${esc(t('reserve'))}</span></a>` : ''}</div></div>
 <div class="rv r2">${map}</div></div>`);
