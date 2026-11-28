@@ -13,10 +13,10 @@
 
   // ---------- Übersetzungen für neue Elemente ----------
   const L = {
-    de: { news: 'Aktuelles', gallery: 'Galerie', videos: 'Videos', follow: 'Folgt uns', hours: 'Öffnungszeiten', route: 'Route planen', share: 'Teilen', copy: 'Link kopiert', loadVideo: 'Video laden', extNote: 'Beim Laden werden Daten an den Anbieter übertragen.', map: 'Karte laden', reserve: 'Reservierung', sent: 'Danke! Ihre Nachricht ist angekommen.', err: 'Senden fehlgeschlagen – bitte per E-Mail schreiben.', more: 'Mehr', close: 'Schließen', openNow: 'Öffnungszeiten & Route', insta: 'Instagram', reviews: 'Bewertungen' },
-    tr: { news: 'Güncel', gallery: 'Galeri', videos: 'Videolar', follow: 'Bizi takip edin', hours: 'Çalışma saatleri', route: 'Yol tarifi', share: 'Paylaş', copy: 'Link kopyalandı', loadVideo: 'Videoyu yükle', extNote: 'Yüklenince veriler sağlayıcıya iletilir.', map: 'Haritayı yükle', reserve: 'Rezervasyon', sent: 'Teşekkürler! Mesajınız ulaştı.', err: 'Gönderilemedi – lütfen e-posta ile yazın.', more: 'Daha fazla', close: 'Kapat', openNow: 'Saatler & yol tarifi', insta: 'Instagram', reviews: 'Değerlendirme' },
-    en: { news: 'News & Events', gallery: 'Gallery', videos: 'Videos', follow: 'Follow us', hours: 'Opening hours', route: 'Directions', share: 'Share', copy: 'Link copied', loadVideo: 'Load video', extNote: 'Loading sends data to the provider.', map: 'Load map', reserve: 'Reservations', sent: 'Thank you! Your message has arrived.', err: 'Sending failed – please write us an e-mail.', more: 'More', close: 'Close', openNow: 'Hours & directions', insta: 'Instagram', reviews: 'reviews' },
-    fr: { news: 'Actualités', gallery: 'Galerie', videos: 'Vidéos', follow: 'Suivez-nous', hours: 'Horaires', route: 'Itinéraire', share: 'Partager', copy: 'Lien copié', loadVideo: 'Charger la vidéo', extNote: 'Le chargement transmet des données au fournisseur.', map: 'Charger la carte', reserve: 'Réservation', sent: 'Merci ! Votre message est bien arrivé.', err: 'Échec de l’envoi – écrivez-nous par e-mail.', more: 'Plus', close: 'Fermer', openNow: 'Horaires & itinéraire', insta: 'Instagram', reviews: 'avis' },
+    de: { news: 'Aktuelles', gallery: 'Galerie', videos: 'Videos', follow: 'Folgt uns', hours: 'Öffnungszeiten', route: 'Route planen', share: 'Teilen', copy: 'Link kopiert', loadVideo: 'Video laden', extNote: 'Beim Laden werden Daten an den Anbieter übertragen.', map: 'Karte laden', reserve: 'Reservierung', sent: 'Danke! Ihre Nachricht ist angekommen.', err: 'Senden fehlgeschlagen – bitte per E-Mail schreiben.', more: 'Mehr', close: 'Schließen', openNow: 'Öffnungszeiten & Route', insta: 'Instagram', reviews: 'Bewertungen', rvBtn: 'Bewertungen auf Google lesen', rvD: 'Was Gäste über uns sagen, lesen Sie direkt auf Google.' },
+    tr: { news: 'Güncel', gallery: 'Galeri', videos: 'Videolar', follow: 'Bizi takip edin', hours: 'Çalışma saatleri', route: 'Yol tarifi', share: 'Paylaş', copy: 'Link kopyalandı', loadVideo: 'Videoyu yükle', extNote: 'Yüklenince veriler sağlayıcıya iletilir.', map: 'Haritayı yükle', reserve: 'Rezervasyon', sent: 'Teşekkürler! Mesajınız ulaştı.', err: 'Gönderilemedi – lütfen e-posta ile yazın.', more: 'Daha fazla', close: 'Kapat', openNow: 'Saatler & yol tarifi', insta: 'Instagram', reviews: 'Değerlendirme', rvBtn: 'Google yorumlarını oku', rvD: 'Misafirlerimizin yorumlarını doğrudan Google’da okuyun.' },
+    en: { news: 'News & Events', gallery: 'Gallery', videos: 'Videos', follow: 'Follow us', hours: 'Opening hours', route: 'Directions', share: 'Share', copy: 'Link copied', loadVideo: 'Load video', extNote: 'Loading sends data to the provider.', map: 'Load map', reserve: 'Reservations', sent: 'Thank you! Your message has arrived.', err: 'Sending failed – please write us an e-mail.', more: 'More', close: 'Close', openNow: 'Hours & directions', insta: 'Instagram', reviews: 'reviews', rvBtn: 'Read reviews on Google', rvD: 'Read what guests say about us directly on Google.' },
+    fr: { news: 'Actualités', gallery: 'Galerie', videos: 'Vidéos', follow: 'Suivez-nous', hours: 'Horaires', route: 'Itinéraire', share: 'Partager', copy: 'Lien copié', loadVideo: 'Charger la vidéo', extNote: 'Le chargement transmet des données au fournisseur.', map: 'Charger la carte', reserve: 'Réservation', sent: 'Merci ! Votre message est bien arrivé.', err: 'Échec de l’envoi – écrivez-nous par e-mail.', more: 'Plus', close: 'Fermer', openNow: 'Horaires & itinéraire', insta: 'Instagram', reviews: 'avis', rvBtn: 'Lire les avis sur Google', rvD: 'Lisez les avis de nos clients directement sur Google.' },
   };
   const t = k => (L[lang()] || L.de)[k] || L.de[k] || k;
 
@@ -194,6 +194,22 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
       }).join('');
     }
 
+    else {
+      // Keine echten Bewertungen hinterlegt -> Beispiel-Karten der Vorlage entfernen, Link zu Google zeigen
+      const g = $('#reviewGrid');
+      const r = site.rating || {};
+      if (g) g.outerHTML = `<div class="rv v text-center" id="reviewGrid"><a href="${esc(r.url || C.mapsUrl || '#')}" target="_blank" rel="noopener" class="b3d glow inline-flex items-center gap-3 bg-gd text-dk-bg px-8 py-4 rounded-full text-[11px] tracking-[.12em] uppercase font-bold min-h-[48px]">${svg('google', 'w-5 h-5')}<span data-tvl="rvBtn">${esc(t('rvBtn'))}</span></a></div>`;
+      const d = $('[data-tr="rvD"]');
+      if (d) { d.removeAttribute('data-tr'); d.setAttribute('data-tvl', 'rvD'); d.textContent = t('rvD'); }
+    }
+
+    // Unbelegte Angaben der Vorlage entfernen (Zahlen, Firmendaten im Fließtext)
+    const ap3 = $('[data-tr="aP3"]'); if (ap3) ap3.remove();
+    const st = $('[data-tr="st1"]'); const stGrid = st && st.closest('.grid'); if (stGrid) stGrid.remove();
+    $$('section .mq-t span').forEach(s => { if (/HRB/.test(s.textContent)) { const sep = s.nextElementSibling; if (sep && sep.textContent.trim() === '✦') sep.remove(); s.remove(); } });
+    ['lSL', 'lRL', 'lGL'].forEach(k => { const e = $(`[data-tr="${k}"]`); const row = e && e.closest('.flex.items-start'); if (row) row.remove(); });
+    const ls = $('[data-tr="lS"]'); const lsBox = ls && ls.closest('.inline-flex'); if (lsBox) lsBox.remove();
+
     // Standort-Bereich
     const loc = $('#location');
     if (loc) {
@@ -247,6 +263,9 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
         socBox.classList.add('flex-wrap');
       }
       const legal = site.legal || {};
+      // Spalte „Rechtliches“: Links statt Firmendaten
+      const fl = $('[data-tr="fL"]', foot); const flList = fl && fl.nextElementSibling;
+      if (flList && flList.tagName === 'UL') flList.innerHTML = ['Impressum', 'Datenschutz', 'AGB'].map(k => `<li><button type="button" class="text-dk-mt text-[12px] font-light hover:text-cr transition-colors min-h-[32px]">${k}</button></li>`).join('');
       $$('button', foot).forEach(b => {
         const k = b.textContent.trim();
         const map = { Datenschutz: legal.datenschutz, Impressum: legal.impressum, AGB: legal.agb };

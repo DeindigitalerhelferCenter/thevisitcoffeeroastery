@@ -1,3 +1,4 @@
+import { LEGAL } from './legal.js';
 // Standardinhalte – gelten, solange im Admin nichts anderes gespeichert ist.
 // Quellen: Original-Webseite, Sponsor-Fotos, Google-Maps-Screenshot (4,7 · 90 Bewertungen,
 // Öffnungszeiten Mo–Fr 08:30–22:00, Sa–So 09:30–22:00), Plakate vom 28.11.2026.
@@ -13,7 +14,7 @@ export const DEFAULT_SITE = {
   },
   contact: {
     phone: '',
-    email: 'info@thevisitcoffee.de',
+    email: 'gizem@visit-coffee.com',
     reserveEmail: 'gizem@visit-coffee.com',
     whatsapp: '',
     address: 'Die Macherei (M40), Hallesches Ufer 40, 10963 Berlin-Kreuzberg',
@@ -66,30 +67,7 @@ export const DEFAULT_SITE = {
     followTitle: 'Folgt uns',
     locationButton: 'Öffnungszeiten & Route',
   },
-  legal: {
-    impressum: `<h3>Angaben gemäß § 5 DDG</h3>
-<p>The Visit Macherei GmbH<br>Sponholzstr. 7<br>12159 Berlin</p>
-<p>Betrieb: Die Macherei (M40), Hallesches Ufer 40, 10963 Berlin</p>
-<p>Handelsregister: HRB 282937 B<br>Registergericht: Amtsgericht Charlottenburg</p>
-<p>Vertreten durch die Geschäftsführerin: Gizem Buse Bakıcı</p>
-<h3>Kontakt</h3>
-<p>E-Mail: info@thevisitcoffee.de</p>
-<h3>Verbraucherstreitbeilegung</h3>
-<p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>`,
-    datenschutz: `<h3>1. Verantwortlicher</h3>
-<p>The Visit Macherei GmbH, Sponholzstr. 7, 12159 Berlin, E-Mail: info@thevisitcoffee.de</p>
-<h3>2. Hosting</h3>
-<p>Diese Website wird bei Cloudflare, Inc. gehostet. Beim Aufruf werden technisch notwendige Daten (z.&nbsp;B. IP-Adresse, Zeitpunkt, aufgerufene Seite) verarbeitet, um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO).</p>
-<h3>3. Kontakt-, Bestell- und Newsletter-Formular</h3>
-<p>Wenn Sie uns über ein Formular schreiben, speichern wir Ihre Angaben (Name, E-Mail, Nachricht) zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b DSGVO). Die Daten werden gelöscht, sobald sie nicht mehr benötigt werden.</p>
-<h3>4. Externe Inhalte</h3>
-<p>Schriften (Google Fonts), Symbole und Videos (z.&nbsp;B. YouTube, Instagram) werden von externen Servern geladen. Dabei kann Ihre IP-Adresse an diese Anbieter übertragen werden.</p>
-<h3>5. Lokaler Speicher</h3>
-<p>Wir speichern nur Ihre Einstellung für helles/dunkles Design in Ihrem Browser. Es werden keine Tracking-Cookies verwendet.</p>
-<h3>6. Ihre Rechte</h3>
-<p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch sowie das Recht auf Beschwerde bei einer Aufsichtsbehörde (z.&nbsp;B. Berliner Beauftragte für Datenschutz und Informationsfreiheit).</p>`,
-    agb: '<p>Es gelten die gesetzlichen Bestimmungen. Preise inkl. MwSt. Änderungen und Irrtümer vorbehalten.</p>',
-  },
+  legal: { ...LEGAL },
 };
 
 export const DEFAULT_POSTS = [

@@ -24,6 +24,9 @@ export async function onRequest(ctx) {
       .on('meta[property="og:image"]', setMeta(0, 'content', abs(seo.ogImage)))
       .on('meta[property="og:url"]', setMeta(0, 'content', url.origin + '/'))
       .on('meta[name="twitter:image"]', setMeta(0, 'content', abs(seo.ogImage)))
+      // Schriften lokal statt von Google laden (Datenschutz: keine IP-Übertragung an Google)
+      .on('link[href^="https://fonts.googleapis.com/css"]', { element(e) { e.setAttribute('href', '/assets/fonts/fonts.css'); } })
+      .on('link[rel="preconnect"][href*="fonts.g"]', { element(e) { e.remove(); } })
       .on('head', { element(e) { e.append(`<script>window.__TV_CONTENT=${data};</script>`, { html: true }); } })
       .transform(res);
     const h = new Headers(out.headers);
