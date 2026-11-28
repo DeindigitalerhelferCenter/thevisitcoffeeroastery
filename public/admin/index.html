@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · The Visit Coffee Roastery</title>
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<div id="login" class="login">
+  <form id="loginForm" class="card login-card">
+    <img src="/assets/logo.webp" alt="" class="login-logo">
+    <h1>The Visit · Admin</h1>
+    <p class="muted">Webseite bearbeiten · Web sitesini düzenle</p>
+    <label>Passwort / Şifre<input type="password" id="pw" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Anmelden / Giriş</button>
+    <p id="loginErr" class="err"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="brand"><img src="/assets/logo.webp" alt=""><span>The Visit · Admin</span></div>
+    <div class="top-actions">
+      <span id="dirty" class="dirty" hidden>● Nicht gespeichert / Kaydedilmedi</span>
+      <button class="btn primary" id="saveSite">💾 Speichern / Kaydet</button>
+      <a class="btn" href="/" target="_blank" rel="noopener">👁 Webseite</a>
+      <button class="btn ghost" id="logout">Abmelden</button>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs">
+    <button data-tab="posts" class="act">📰 Beiträge · Paylaşımlar</button>
+    <button data-tab="media">🖼 Medien · Medya</button>
+    <button data-tab="home">🏠 Startseite · Ana sayfa</button>
+    <button data-tab="contact">📞 Kontakt & Social</button>
+    <button data-tab="videos">🎬 Videos</button>
+    <button data-tab="menu">☕ Speisekarte · Menü</button>
+    <button data-tab="reviews">⭐ Bewertungen · Yorumlar</button>
+    <button data-tab="texts">📄 Texte & Recht · Metinler</button>
+    <button data-tab="messages">✉️ Nachrichten · Mesajlar <span id="unread" class="pill" hidden></span></button>
+    <button data-tab="backup">🛟 Sicherung · Yedek</button>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<div id="picker" class="modal" hidden>
+  <div class="modal-card wide">
+    <div class="row between"><h2>Bild wählen · Resim seç</h2><button class="btn ghost" data-close>✕</button></div>
+    <div class="row wrap gap">
+      <select id="pickCat"></select>
+      <label class="btn">⬆ Neu hochladen / Yükle<input type="file" id="pickUpload" accept="image/*,video/*" hidden></label>
+      <input id="pickUrl" placeholder="oder URL einfügen / veya URL yapıştır" class="grow">
+      <button class="btn" id="pickUrlOk">OK</button>
+    </div>
+    <div id="pickGrid" class="pick-grid"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

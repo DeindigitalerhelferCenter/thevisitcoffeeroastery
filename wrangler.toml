@@ -1,0 +1,13 @@
+name = "thevisitcoffeeroastery"
+pages_build_output_dir = "public"
+compatibility_date = "2026-08-05"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "thevisit-db"
+database_id = "5b9cbe3f-dd63-45fe-9e0a-7f0e879aea4b"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "thevisit-media"
