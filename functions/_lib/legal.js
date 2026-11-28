@@ -38,14 +38,14 @@ export const LEGAL = {
 <p>Wenn Sie uns eine E-Mail schreiben, verarbeiten wir Ihre E-Mail-Adresse und den Inhalt, um Ihnen zu antworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO).</p>
 <h3>6. Newsletter / Benachrichtigungen</h3>
 <p>Wenn Sie sich für Neuigkeiten eintragen, speichern wir Ihre E-Mail-Adresse auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können die Einwilligung jederzeit widerrufen, z.&nbsp;B. per E-Mail an ${M}. Danach löschen wir Ihre Adresse.</p>
-<h3>7. Schriften</h3>
-<p>Die Schriftarten (Playfair Display, Inter, Cormorant Garamond) sind lokal auf unserem Server gespeichert. Es wird dafür keine Verbindung zu Google aufgebaut.</p>
-<h3>8. Inhalte von externen Servern beim Seitenaufruf</h3>
-<p>Für Darstellung und Symbole lädt die Seite Programmbibliotheken von externen Servern: Tailwind CSS (cdn.tailwindcss.com, Tailwind Labs Inc., USA) und Lucide-Symbole (unpkg.com). Einzelne Stimmungsbilder werden von images.unsplash.com (Unsplash Inc.) geladen. Dabei wird Ihre IP-Adresse technisch bedingt an diese Anbieter übertragen. Rechtsgrundlage ist unser berechtigtes Interesse an einer funktionierenden und ansprechenden Darstellung (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<h3>7. Schriften, Programmbibliotheken und Bilder</h3>
+<p>Schriftarten (Playfair Display, Inter, Cormorant Garamond), Programmbibliotheken (Tailwind CSS, Lucide-Symbole) und alle Bilder liegen auf unserem eigenen Server bzw. bei unserem Hoster (siehe Nr. 3). Beim normalen Seitenaufruf wird <strong>keine Verbindung zu Google oder anderen Drittanbietern</strong> aufgebaut.</p>
+<h3>8. Bewertungen und Routenplanung</h3>
+<p>Die Schaltflächen „Bewertungen auf Google lesen“ und „Route planen“ sind einfache Links zu Google Maps. Daten werden erst übertragen, wenn Sie den Link anklicken; dann gilt die Datenschutzerklärung von Google.</p>
 <h3>9. Karten und Videos – erst nach Klick</h3>
 <p>Google Maps (Google Ireland Limited) sowie Videos von YouTube (im erweiterten Datenschutzmodus, youtube-nocookie.com), Instagram und Facebook (Meta Platforms Ireland Ltd.), TikTok (TikTok Technology Limited, Irland) oder Vimeo (Vimeo.com, Inc., USA) werden <strong>erst geladen, wenn Sie auf „Karte laden“ bzw. „Video laden“ klicken</strong>. Erst dann werden Daten (u.&nbsp;a. IP-Adresse) an den jeweiligen Anbieter übertragen; dieser kann auch Cookies setzen. Rechtsgrundlage ist Ihre Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Bei Anbietern in den USA kann eine Übermittlung in die USA stattfinden; Google, Meta und Vimeo sind nach dem EU-US Data Privacy Framework zertifiziert.</p>
 <h3>10. Links zu sozialen Netzwerken</h3>
-<p>Unsere Social-Media-Symbole sind einfache Links. Daten werden erst übertragen, wenn Sie einen Link anklicken und die Seite des Netzwerks öffnen; dort gilt dessen Datenschutzerklärung.</p>
+<p>Unsere Social-Media-Symbole und Teilen-Schaltflächen sind einfache Links. Daten werden erst übertragen, wenn Sie einen Link anklicken und die Seite des Netzwerks öffnen; dort gilt dessen Datenschutzerklärung.</p>
 <h3>11. Speicherung im Browser</h3>
 <p>Wir setzen keine Cookies. Im lokalen Speicher Ihres Browsers (localStorage) merken wir uns nur, ob Sie das helle oder dunkle Design gewählt haben. Diese Angabe verlässt Ihr Gerät nicht und ist für die von Ihnen gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
 <h3>12. Verschlüsselung</h3>

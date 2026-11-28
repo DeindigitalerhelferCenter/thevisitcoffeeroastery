@@ -83,7 +83,8 @@
     if (!v) return '';
     if (v.kind === 'file') return `<video class="w-full h-full object-cover bg-black" src="${esc(v.src)}" ${poster ? `poster="${esc(poster)}"` : ''} controls playsinline preload="metadata"></video>`;
     if (v.kind === 'link') return `<a href="${esc(v.src)}" target="_blank" rel="noopener" class="flex items-center justify-center w-full h-full bg-dk-cd text-gd gap-2">${svg('play', 'w-8 h-8')} Video</a>`;
-    const bg = poster || v.thumb || '';
+    // Kein Vorschaubild vom Anbieter vor dem Klick (Datenschutz) -> eigenes Titelbild oder Platzhalter
+    const bg = poster || FALLBACK_IMG;
     return `<button type="button" class="tv-vfacade group relative w-full h-full bg-dk-cd overflow-hidden" data-src="${esc(v.src)}" aria-label="${esc(t('loadVideo'))}">
 ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 transition-opacity" loading="lazy">` : ''}
 <span class="relative z-10 flex flex-col items-center justify-center h-full gap-2 text-white px-4 text-center">${svg('play', 'w-14 h-14 text-gd drop-shadow')}<span class="text-xs font-semibold tracking-wider uppercase">${esc(t('loadVideo'))} · ${esc(v.name)}</span><span class="text-[10px] text-white/70">${esc(t('extNote'))}</span></span></button>`;
