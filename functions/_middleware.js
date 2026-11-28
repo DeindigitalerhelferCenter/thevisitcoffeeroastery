@@ -2,6 +2,10 @@
 // Fehler hier dürfen die Seite nie blockieren -> immer die Originalantwort zurückgeben.
 import { getSite, getPublicPosts, ensureSeed } from './_lib/core.js';
 
+// Bilder der Vorlage liegen auf z-cdn-media.chatglm.cn (China, Links laufen ab) -> lokale Kopien
+const LOCAL_IMG = { '0d26cb5b': 'web-0d26cb5b', '0f0c31f3': 'web-0f0c31f3', '7ff9acfc': 'web-7ff9acfc', '8682f8b4': 'web-8682f8b4', '9e9e5d60': 'web-9e9e5d60', '10c5968e': 'tv-043' };
+const localizeImages = html => html.replace(/https:\/\/z-cdn-media\.chatglm\.cn\/files\/([0-9a-f]{8})[^'"\s)]*/g, (m, h) => (LOCAL_IMG[h] ? `/assets/img/${LOCAL_IMG[h]}.webp` : m));
+
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export async function onRequest(ctx) {
@@ -16,6 +20,8 @@ export async function onRequest(ctx) {
     const seo = site.seo || {};
     const data = JSON.stringify({ site, posts }).replace(/</g, '\\u003c');
     const setMeta = (sel, attr, val) => ({ element(e) { if (val) e.setAttribute(attr, val); } });
+    const raw = await res.clone().text();
+    const src = new Response(localizeImages(raw), res);
     const out = new HTMLRewriter()
       .on('title', { element(e) { if (seo.title) e.setInnerContent(seo.title); } })
       .on('meta[name="description"]', setMeta(0, 'content', seo.description))
@@ -28,7 +34,7 @@ export async function onRequest(ctx) {
       .on('link[href^="https://fonts.googleapis.com/css"]', { element(e) { e.setAttribute('href', '/assets/fonts/fonts.css'); } })
       .on('link[rel="preconnect"][href*="fonts.g"]', { element(e) { e.remove(); } })
       .on('head', { element(e) { e.append(`<script>window.__TV_CONTENT=${data};</script>`, { html: true }); } })
-      .transform(res);
+      .transform(src);
     const h = new Headers(out.headers);
     h.set('cache-control', 'public, max-age=0, must-revalidate');
     return new Response(out.body, { status: out.status, headers: h });
