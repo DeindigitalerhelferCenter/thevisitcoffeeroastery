@@ -145,3 +145,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media (min-width:768px){.tv-inst{left:auto;right:24px;bottom:24px;margin:0}}
 @media (max-width:767px){body.tv-has-bar .tv-inst{bottom:calc(80px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){.tv-inst,.tv-bar{transition:none}}
+/* Aktionsleiste: lange Wörter (TR/FR) passen */
+.tv-bar a{padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em;font-size:clamp(10px,2.9vw,11.5px)}
+.tv-bar a.tv-main{flex:1.25}
+@media (max-width:400px){.tv-bar a svg{display:none}}
