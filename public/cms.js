@@ -19,6 +19,44 @@
     fr: { news: 'Actualités', gallery: 'Galerie', videos: 'Vidéos', follow: 'Suivez-nous', hours: 'Horaires', route: 'Itinéraire', share: 'Partager', copy: 'Lien copié', loadVideo: 'Charger la vidéo', extNote: 'Le chargement transmet des données au fournisseur.', map: 'Charger la carte', reserve: 'Réservation', sent: 'Merci ! Votre message est bien arrivé.', err: 'Échec de l’envoi – écrivez-nous par e-mail.', more: 'Plus', close: 'Fermer', openNow: 'Horaires & itinéraire', insta: 'Instagram', reviews: 'avis', rvBtn: 'Lire les avis sur Google', rvD: 'Lisez les avis de nos clients directement sur Google.' },
   };
   const t = k => (L[lang()] || L.de)[k] || L.de[k] || k;
+  // Ergänzungen 2026-11-29 (App-Installation, Aktionsleiste, Bewertungen, Bestellung …)
+  const L2 = {
+    de: { docTitle: 'The Visit Coffee Roastery | Specialty Coffee in Berlin-Kreuzberg', docDesc: 'Handgerösteter Specialty Coffee, Frühstück, Mittag & Weinbar in der Macherei (M40), Hallesches Ufer 40, 10963 Berlin-Kreuzberg.',
+      instTitle: 'App installieren', instText: 'Holen Sie sich The Visit als App auf Ihr Gerät – schneller Zugriff auf Speisekarte, Events und Öffnungszeiten.', instBtn: 'Installieren', instLater: 'Später',
+      iosText: 'Tippen Sie unten auf {share} „Teilen“ und dann auf „Zum Home-Bildschirm“.', macText: 'Wählen Sie in Safari „Ablage“ → „Zum Dock hinzufügen“.', ok: 'Verstanden', installed: 'Danke! Die App wurde installiert.', instLink: 'App installieren',
+      barMenu: 'Speisekarte', barRoute: 'Route', barReserve: 'Reservieren', rvCount: 'Google-Bewertungen', rvSub: 'Durchschnitt aller Bewertungen auf Google',
+      moreGal: 'Mehr Fotos anzeigen', address: 'Adresse', visitTitle: 'Besuchen Sie uns', pickup: 'Abholzeit', pickNow: 'So schnell wie möglich', pick15: 'In 15 Minuten', pick30: 'In 30 Minuten', pick60: 'In 1 Stunde', pickOther: 'Andere Zeit (bitte in Anmerkung)', payNote: 'Bezahlung bei Abholung im Café. Wir bestätigen Ihre Bestellung.', prev: 'Zurück', next: 'Weiter', toTop: 'Nach oben', menuBtn: 'Menü', theme: 'Hell / Dunkel' },
+    tr: { docTitle: 'The Visit Coffee Roastery | Berlin-Kreuzberg’de specialty kahve', docDesc: 'Macherei (M40), Hallesches Ufer 40, 10963 Berlin-Kreuzberg’de el yapımı kavrulmuş specialty kahve, kahvaltı, öğle yemeği ve şarap bar.',
+      instTitle: 'Uygulamayı yükle', instText: 'The Visit’i uygulama olarak cihazınıza ekleyin – menü, etkinlikler ve çalışma saatlerine hızlı erişim.', instBtn: 'Yükle', instLater: 'Sonra',
+      iosText: 'Aşağıdaki {share} „Paylaş“ simgesine, sonra „Ana Ekrana Ekle“ye dokunun.', macText: 'Safari’de „Dosya“ → „Dock’a Ekle“yi seçin.', ok: 'Anladım', installed: 'Teşekkürler! Uygulama yüklendi.', instLink: 'Uygulamayı yükle',
+      barMenu: 'Menü', barRoute: 'Yol tarifi', barReserve: 'Rezervasyon', rvCount: 'Google yorumu', rvSub: 'Google’daki tüm yorumların ortalaması',
+      moreGal: 'Daha fazla fotoğraf', address: 'Adres', visitTitle: 'Bizi ziyaret edin', pickup: 'Teslim alma saati', pickNow: 'Mümkün olan en kısa sürede', pick15: '15 dakika içinde', pick30: '30 dakika içinde', pick60: '1 saat içinde', pickOther: 'Başka saat (lütfen nota yazın)', payNote: 'Ödeme kafede teslim alırken yapılır. Siparişinizi onaylayacağız.', prev: 'Geri', next: 'İleri', toTop: 'Yukarı', menuBtn: 'Menü', theme: 'Açık / Koyu' },
+    en: { docTitle: 'The Visit Coffee Roastery | Specialty coffee in Berlin-Kreuzberg', docDesc: 'Hand-roasted specialty coffee, breakfast, lunch & wine bar at Die Macherei (M40), Hallesches Ufer 40, 10963 Berlin-Kreuzberg.',
+      instTitle: 'Install the app', instText: 'Add The Visit to your device as an app – quick access to menu, events and opening hours.', instBtn: 'Install', instLater: 'Later',
+      iosText: 'Tap {share} “Share” below, then “Add to Home Screen”.', macText: 'In Safari choose “File” → “Add to Dock”.', ok: 'Got it', installed: 'Thank you! The app has been installed.', instLink: 'Install app',
+      barMenu: 'Menu', barRoute: 'Directions', barReserve: 'Reserve', rvCount: 'Google reviews', rvSub: 'Average of all reviews on Google',
+      moreGal: 'Show more photos', address: 'Address', visitTitle: 'Visit us', pickup: 'Pick-up time', pickNow: 'As soon as possible', pick15: 'In 15 minutes', pick30: 'In 30 minutes', pick60: 'In 1 hour', pickOther: 'Other time (please add a note)', payNote: 'Payment on pick-up at the café. We will confirm your order.', prev: 'Previous', next: 'Next', toTop: 'Back to top', menuBtn: 'Menu', theme: 'Light / dark' },
+    fr: { docTitle: 'The Visit Coffee Roastery | Café de spécialité à Berlin-Kreuzberg', docDesc: 'Café de spécialité torréfié à la main, petit-déjeuner, déjeuner et bar à vin à Die Macherei (M40), Hallesches Ufer 40, 10963 Berlin-Kreuzberg.',
+      instTitle: 'Installer l’application', instText: 'Ajoutez The Visit à votre appareil – accès rapide à la carte, aux événements et aux horaires.', instBtn: 'Installer', instLater: 'Plus tard',
+      iosText: 'Touchez {share} « Partager » en bas, puis « Sur l’écran d’accueil ».', macText: 'Dans Safari, choisissez « Fichier » → « Ajouter au Dock ».', ok: 'Compris', installed: 'Merci ! L’application est installée.', instLink: 'Installer l’app',
+      barMenu: 'Carte', barRoute: 'Itinéraire', barReserve: 'Réserver', rvCount: 'avis Google', rvSub: 'Moyenne de tous les avis sur Google',
+      moreGal: 'Plus de photos', address: 'Adresse', visitTitle: 'Rendez-nous visite', pickup: 'Heure de retrait', pickNow: 'Dès que possible', pick15: 'Dans 15 minutes', pick30: 'Dans 30 minutes', pick60: 'Dans 1 heure', pickOther: 'Autre heure (merci de préciser)', payNote: 'Paiement au retrait au café. Nous confirmerons votre commande.', prev: 'Précédent', next: 'Suivant', toTop: 'Haut de page', menuBtn: 'Menu', theme: 'Clair / sombre' },
+  };
+  Object.keys(L2).forEach(k => Object.assign(L[k], L2[k]));
+  const LANGS = ['de', 'tr', 'en', 'fr'];
+
+  // Responsive Bilder (640px-Variante fürs Handy, siehe functions/_lib/variants.js)
+  const srcsetFor = u => { const V = window.__TV_VARIANTS || {}; const p = String(u || '').split('?')[0]; const w = V[p]; if (!w) return ''; const i = p.lastIndexOf('/'); return `${p.slice(0, i)}/w640${p.slice(i)} 640w, ${p} ${w}w`; };
+  function enhanceImgs(root) {
+    $$('img', root || document).forEach(im => {
+      if (im.srcset || im.hasAttribute('data-tv-src') || im.closest('#slider')) return;
+      const ss = srcsetFor(im.getAttribute('src')); if (!ss) return;
+      im.sizes = im.closest('#mGrid') ? '(max-width:639px) 50vw, (max-width:1023px) 33vw, 400px'
+        : im.closest('.tv-gal') ? '(max-width:639px) 50vw, (max-width:1023px) 33vw, 25vw'
+        : im.closest('#aktuelles') ? '(max-width:639px) 100vw, (max-width:1023px) 50vw, 33vw' : '(max-width:1024px) 100vw, 50vw';
+      im.srcset = ss; if (!im.getAttribute('loading')) im.loading = 'lazy'; im.decoding = 'async';
+    });
+  }
 
   // ---------- Marken-Icons (lucide@latest enthält sie nicht mehr) ----------
   const ICONS = {
@@ -162,7 +200,15 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
     $$('img').forEach(im => { const m = (im.getAttribute('src') || '').match(/chatglm\.cn\/files\/([0-9a-f]{8})/); if (m && LOCAL.includes(m[1])) im.src = `/assets/img/web-${m[1]}.webp`; });
 
     // Slider-Bilder
-    if (Array.isArray(imgs.hero)) $$('#slider .slide img').forEach((im, i) => { if (imgs.hero[i]) { im.src = imgs.hero[i]; im.removeAttribute('data-tvfb'); } });
+    // Slide 1 setzt der Server (mit hoher Priorität); weitere Slides erst nach dem Laden der Seite -> schnellerer Start
+    if (Array.isArray(imgs.hero)) $$('#slider .slide img').forEach((im, i) => {
+      const u = imgs.hero[i]; if (!u) return;
+      if (im.hasAttribute('data-tv-src') || i > 0) { im.setAttribute('data-tv-src', u); if (im.getAttribute('src') && i > 0) im.removeAttribute('src'); }
+      else if (im.getAttribute('src') !== u) { im.src = u; im.removeAttribute('srcset'); }
+      im.removeAttribute('data-tvfb');
+    });
+    const loadSlides = () => $$('#slider .slide img[data-tv-src]').forEach(im => { const u = im.getAttribute('data-tv-src'); im.removeAttribute('data-tv-src'); im.sizes = '100vw'; const ss = srcsetFor(u); if (ss) im.srcset = ss; im.src = u; });
+    if (document.readyState === 'complete') setTimeout(loadSlides, 800); else window.addEventListener('load', () => setTimeout(loadSlides, 800), { once: true });
     // Über-uns-Bild
     if (imgs.about) { const a = $('#about img'); if (a) a.src = imgs.about; }
     // Prozess-Bilder (Schlüssel = alt-Text)
@@ -199,9 +245,14 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
       // Keine echten Bewertungen hinterlegt -> Beispiel-Karten der Vorlage entfernen, Link zu Google zeigen
       const g = $('#reviewGrid');
       const r = site.rating || {};
-      if (g) g.outerHTML = `<div class="rv v text-center" id="reviewGrid"><a href="${esc(r.url || C.mapsUrl || '#')}" target="_blank" rel="noopener" class="b3d glow inline-flex items-center gap-3 bg-gd text-dk-bg px-8 py-4 rounded-full text-[11px] tracking-[.12em] uppercase font-bold min-h-[48px]">${svg('google', 'w-5 h-5')}<span data-tvl="rvBtn">${esc(t('rvBtn'))}</span></a></div>`;
+      const btn = `<a href="${esc(r.url || C.mapsUrl || '#')}" target="_blank" rel="noopener" class="b3d glow inline-flex items-center gap-3 bg-gd text-dk-bg px-7 py-3.5 rounded-full text-[11px] tracking-[.12em] uppercase font-bold min-h-[48px]">${svg('google', 'w-5 h-5')}<span data-tvl="rvBtn">${esc(t('rvBtn'))}</span></a>`;
+      // Kompakte Karte mit Google-Durchschnitt (Wert/Anzahl im Admin unter „Kontakt“ änderbar)
+      const num = parseFloat(String(r.value || '').replace(',', '.'));
+      const card = num ? `<div class="tv-rating-card"><div class="text-center"><div class="tv-rating-num">${esc(r.value)}</div><div class="tv-rating-stars" aria-hidden="true">${'★'.repeat(Math.round(num))}${'☆'.repeat(5 - Math.round(num))}</div></div><div class="text-left"><div class="text-cr font-semibold">${r.count ? esc(r.count) + ' ' : ''}<span data-tvl="rvCount">${esc(t('rvCount'))}</span></div><div class="text-cr/60 text-xs mt-1 mb-3" data-tvl="rvSub">${esc(t('rvSub'))}</div>${btn}</div></div>` : btn;
+      if (g) g.outerHTML = `<div class="rv v text-center" id="reviewGrid">${card}</div>`;
       const d = $('[data-tr="rvD"]');
-      if (d) { d.removeAttribute('data-tr'); d.setAttribute('data-tvl', 'rvD'); d.textContent = t('rvD'); }
+      if (d) { d.removeAttribute('data-tr'); d.setAttribute('data-tvl', 'rvD'); d.textContent = t('rvD'); d.classList.remove('mb-14'); d.classList.add('mb-8'); }
+      const rs = $('#reviews'); if (rs) rs.classList.add('tv-rv-compact');
     }
 
     // Unbelegte Angaben der Vorlage entfernen (Zahlen, Firmendaten im Fließtext)
@@ -244,6 +295,8 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
         const label = val.previousElementSibling;
         if (/XXX/.test(v) || tile.dataset.tvPhone) {
           if (C.phone) { val.innerHTML = `<a href="tel:${esc(C.phone.replace(/[^\d+]/g, ''))}" class="hover:text-gd">${esc(C.phone)}</a>`; tile.dataset.tvPhone = C.phone; }
+          // Reservierungs-Mail = Kontakt-Mail -> nicht doppelt zeigen, stattdessen Adresse mit Route
+          else if (C.reserveEmail && C.reserveEmail === C.email) { if (label) { label.textContent = t('address'); label.setAttribute('data-tvl', 'address'); label.removeAttribute('data-tr'); } val.innerHTML = `<a href="${esc(C.mapsUrl || '#')}" target="_blank" rel="noopener" class="hover:text-gd">Hallesches Ufer 40<br>10963 Berlin</a>`; tile.dataset.tvPhone = 'addr'; const ic = $('svg', tile); if (ic) ic.outerHTML = svg('google', ic.getAttribute('class') || 'w-4 h-4'); }
           else if (C.reserveEmail) { if (label) label.textContent = t('reserve'); val.innerHTML = `<a href="mailto:${esc(C.reserveEmail)}" class="hover:text-gd break-all">${esc(C.reserveEmail)}</a>`; tile.dataset.tvPhone = C.reserveEmail; }
         } else if (/@.+\./.test(v) && !v.startsWith('@')) {
           const em = C.email || v; val.innerHTML = `<a href="mailto:${esc(em)}" class="hover:text-gd break-all">${esc(em)}</a>`;
@@ -313,8 +366,11 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
     // Galerie
     const gal = (site.gallery || []).filter(Boolean);
     if (sec.gallery !== false && gal.length) {
-      const items = gal.map((u, i) => `<a href="#" data-tv-zoom="${esc(u)}" class="tv-gal-item block overflow-hidden rounded-xl bg-cr-d dark:bg-dk-cd ${i % 7 === 0 ? 'sm:row-span-2' : ''}"><img src="${esc(u)}" alt="The Visit Coffee Roastery – Foto ${i + 1}" class="w-full h-full object-cover img-h" loading="lazy"></a>`).join('');
-      insertBefore(mk('galerie', 'py-24 md:py-32 bg-wc relative overflow-hidden', `<div class="max-w-7xl mx-auto px-5">${sectionHead('◎', 'gallery', fancyTitle(tx.galleryTitle || t('gallery')))}<div class="tv-gal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">${items}</div></div>`));
+      // Handy: erst 6, Tablet 9, PC 12 Fotos – Rest über „Mehr anzeigen“
+      const more = i => (i >= 12 ? 'tv-x6 tv-x9 tv-x12' : i >= 9 ? 'tv-x6 tv-x9' : i >= 6 ? 'tv-x6' : '');
+      const items = gal.map((u, i) => `<a href="#" data-tv-zoom="${esc(u)}" class="tv-gal-item block overflow-hidden rounded-xl bg-cr-d dark:bg-dk-cd ${i % 7 === 0 ? 'sm:row-span-2' : ''} ${more(i)}"><img src="${esc(u)}" alt="The Visit Coffee Roastery – Foto ${i + 1}" class="w-full h-full object-cover img-h" loading="lazy"></a>`).join('');
+      const moreBtn = gal.length > 6 ? `<div class="tv-more text-center mt-8 ${gal.length <= 9 ? 'sm:hidden' : gal.length <= 12 ? 'lg:hidden' : ''}"><button type="button" onclick="this.parentNode.previousElementSibling.classList.add('tv-gal-all')" class="b3d inline-flex items-center gap-2 border border-gd/40 text-gd px-7 py-3 rounded-full text-[11px] tracking-[.12em] uppercase font-bold min-h-[46px] hover:bg-gd/10"><span data-tvl="moreGal">${esc(t('moreGal'))}</span> (${gal.length})</button></div>` : '';
+      insertBefore(mk('galerie', 'py-24 md:py-32 bg-wc relative overflow-hidden', `<div class="max-w-7xl mx-auto px-5">${sectionHead('◎', 'gallery', fancyTitle(tx.galleryTitle || t('gallery')))}<div class="tv-gal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">${items}</div>${moreBtn}</div></div>`));
     }
 
     // Öffnungszeiten + Karte (nach dem Standort-Bereich)
@@ -326,11 +382,16 @@ ${bg ? `<img src="${esc(bg)}" alt="" class="absolute inset-0 w-full h-full objec
       const map = sec.map !== false ? `<div class="rounded-2xl overflow-hidden shadow-xl aspect-[4/3] bg-dk-cd"><button type="button" class="tv-vfacade group relative w-full h-full overflow-hidden" data-src="https://www.google.com/maps?q=${q}&output=embed"><img src="${esc((site.images || {}).location || '/assets/img/tv-043.webp')}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-50"><span class="relative z-10 flex flex-col items-center justify-center h-full gap-2 text-white px-4 text-center">${svg('google', 'w-12 h-12 text-gd')}<span class="text-xs font-semibold tracking-wider uppercase" data-tvl="map">${esc(t('map'))}</span><span class="text-[10px] text-white/70">Google Maps · ${esc(t('extNote'))}</span></span></button></div>` : '';
       const s = mk('oeffnungszeiten', 'py-20 md:py-24 bg-wa relative overflow-hidden', `<div class="max-w-7xl mx-auto px-5 grid lg:grid-cols-2 gap-10 items-center">
 <div class="rv"><div class="flex items-center gap-2 text-gd mb-3">${svg('clock', 'w-5 h-5')}<span class="text-[10px] tracking-[.3em] uppercase font-bold" data-tvl="hours">${esc(t('hours'))}</span></div>
-<h2 class="font-display text-3xl md:text-4xl font-bold text-br dark:text-cr mb-2" data-tvl="hours">${esc(t('hours'))}</h2><p class="text-sm text-br-l dark:text-dk-mt mb-6">${esc(C.address || '')}</p><div class="mb-7">${lines}</div>
+<h2 class="font-display text-3xl md:text-[2.6rem] font-bold text-br dark:text-cr leading-tight mb-2">Die <span class="text-gd italic">Macherei</span> M40</h2><p class="text-sm text-br-l dark:text-dk-mt mb-3">${esc(C.address || '')}</p>
+${(site.rating || {}).value ? `<a href="${esc(site.rating.url || C.mapsUrl || '#')}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs text-br dark:text-cr bg-gd/10 border border-gd/25 rounded-full px-3.5 py-2 mb-6 min-h-[40px]"><span class="text-gd">★</span><b>${esc(site.rating.value)}</b><span class="text-br-l dark:text-dk-mt">· ${esc(site.rating.count || '')} <span data-tvl="rvCount">${esc(t('rvCount'))}</span></span></a>` : ''}
+<h3 class="font-display text-lg font-bold text-br dark:text-cr mb-1" data-tvl="hours">${esc(t('hours'))}</h3><div class="mb-7">${lines}</div>
 <div class="flex flex-wrap gap-3"><a href="${esc(C.mapsUrl || '#')}" target="_blank" rel="noopener" class="b3d glow bg-br dark:bg-gd text-cr dark:text-dk-bg px-7 py-3 rounded-full text-[11px] tracking-[.1em] uppercase font-bold min-h-[44px] inline-flex items-center gap-2">${svg('google', 'w-4 h-4')}<span data-tvl="route">${esc(t('route'))}</span></a>
 ${C.reserveEmail ? `<a href="mailto:${esc(C.reserveEmail)}" class="border border-gd/35 text-gd px-6 py-3 rounded-full text-[11px] tracking-[.1em] uppercase font-bold min-h-[44px] inline-flex items-center gap-2"><span data-tvl="reserve">${esc(t('reserve'))}</span></a>` : ''}</div></div>
 <div class="rv r2">${map}</div></div>`);
       loc.parentNode.insertBefore(s, loc.nextSibling);
+      // Doppelter Standort-Bereich: ausblenden, Links/Buttons auf den neuen Bereich umleiten
+      loc.classList.add('tv-merged');
+      $$('a[href="#location"]').forEach(a => { a.setAttribute('href', '#oeffnungszeiten'); });
     }
 
     // Folgt uns
@@ -412,13 +473,139 @@ ${C.reserveEmail ? `<a href="mailto:${esc(C.reserveEmail)}" class="border border
     wrapForm('subOrder', 'order'); wrapForm('subCont', 'contact'); wrapForm('subNl', 'newsletter');
   }
 
-  // ---------- Sprache: nach Wechsel neu beschriften ----------
+  // ---------- Sprache: nach Wechsel neu beschriften, merken, Titel/App-Sprache anpassen ----------
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) { } } };
+  function langMeta(l) {
+    document.documentElement.lang = l;
+    const T = L[l] || L.de; document.title = T.docTitle;
+    const md = $('meta[name="description"]'); if (md) md.setAttribute('content', T.docDesc);
+    const mf = $('#tv-manifest'); if (mf) mf.setAttribute('href', `/manifest-${LANGS.includes(l) ? l : 'de'}.webmanifest`);
+    if (instBox) fillInstall();
+  }
   function hookLang() {
     const orig = window.setLang;
     if (typeof orig !== 'function' || orig.__tv) return;
-    const w = function (l) { orig.apply(this, arguments); relabel(); fixBrandIcons(); sweepBroken(); };
+    const w = function (l) { orig.apply(this, arguments); relabel(); fixBrandIcons(); sweepBroken(); if (LANGS.includes(l)) { store.set('tv-lang', l); langMeta(l); } ariaLabels(); };
     w.__tv = true; window.setLang = w;
   }
+  // Sprache beim Start: ?lang=… (z. B. aus der installierten App) > zuletzt gewählte Sprache > Deutsch
+  function initLang() {
+    const q = new URLSearchParams(location.search).get('lang');
+    const l = LANGS.includes(q) ? q : store.get('tv-lang');
+    if (LANGS.includes(l) && l !== lang() && typeof window.setLang === 'function') window.setLang(l);
+    else langMeta(lang());
+  }
+
+  // ---------- Ladebildschirm kürzer ----------
+  function fastLoader() {
+    try { if (typeof ldInt !== 'undefined') clearInterval(ldInt); } catch (_) { }
+    const f = document.getElementById('loaderFill'); if (f) f.style.width = '100%';
+    const p = document.getElementById('preloader'); if (p) requestAnimationFrame(() => setTimeout(() => p.classList.add('done'), 150));
+  }
+
+  // ---------- Barrierefreiheit: Beschriftungen für Symbol-Knöpfe ----------
+  function ariaLabels() {
+    const byIcon = { 'arrow-up': 'toTop', x: 'close', 'chevron-left': 'prev', 'chevron-right': 'next' };
+    $$('button, a, [onclick]').forEach(b => {
+      if (b.textContent.trim() || (b.getAttribute('aria-label') && !b.dataset.tvAria)) return;
+      const ic = $('[data-lucide]', b); const k = (ic && byIcon[ic.getAttribute('data-lucide')]) || (b.id === 'mobBtn' ? 'menuBtn' : b.classList.contains('th-sw') ? 'theme' : '');
+      if (!k) return;
+      b.setAttribute('aria-label', t(k)); b.dataset.tvAria = '1';
+      if (b.tagName === 'DIV') { b.setAttribute('role', 'button'); b.tabIndex = 0; }
+    });
+    $$('.s-arr').forEach(a => { if (!a.dataset.tvKey) { a.dataset.tvKey = '1'; a.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); } }); } });
+  }
+
+  // ---------- Hero: Wischen auf dem Handy ----------
+  function heroSwipe() {
+    const h = $('#hero'); if (!h || h.dataset.tvSwipe) return; h.dataset.tvSwipe = '1';
+    let x0 = null, y0 = null;
+    h.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    h.addEventListener('touchend', e => {
+      if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      try { if (dx < 0 && typeof nxtSl === 'function') nxtSl(); else if (dx > 0 && typeof prvSl === 'function') prvSl(); } catch (_) { }
+    }, { passive: true });
+  }
+
+  // ---------- Mobile Aktionsleiste (Speisekarte · Route · Reservieren) ----------
+  function actionBar(site) {
+    if ($('.tv-bar')) return;
+    const C = site.contact || {};
+    const mail = C.reserveEmail || C.email;
+    const bar = document.createElement('nav'); bar.className = 'tv-bar'; bar.setAttribute('aria-label', 'Schnellzugriff');
+    bar.innerHTML = `<a href="#menu" data-tvbar="menu"><span data-tvl="barMenu">${esc(t('barMenu'))}</span></a>
+<a href="${esc(C.mapsUrl || '#')}" target="_blank" rel="noopener">${svg('google', 'w-4 h-4')}<span data-tvl="barRoute">${esc(t('barRoute'))}</span></a>
+${mail ? `<a class="tv-main" href="mailto:${esc(mail)}?subject=${encodeURIComponent('Reservierung')}">${svg('calendar', 'w-4 h-4')}<span data-tvl="barReserve">${esc(t('barReserve'))}</span></a>` : ''}`;
+    $('a[data-tvbar="menu"]', bar).addEventListener('click', e => { e.preventDefault(); const m = $('#menu'); if (m) m.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    document.body.appendChild(bar); document.body.classList.add('tv-has-bar');
+    const hero = $('#hero');
+    const upd = () => { const past = !hero || hero.getBoundingClientRect().bottom < 80; const modal = $('.md-ov.open') || $('#mobMenu.open') || $('.tv-lb.open') || $('.tv-legal.open'); bar.classList.toggle('show', past && !modal); };
+    addEventListener('scroll', upd, { passive: true }); setInterval(upd, 1200); upd();
+  }
+
+  // ---------- Bestellformular: Abholzeit + Hinweis Bezahlung ----------
+  function orderExtras() {
+    const f = $('#orderMd form'); if (!f || $('.tv-pick', f)) return;
+    const item = $('#ordItem', f); const row = item && item.closest('div'); if (!row) return;
+    const d = document.createElement('div'); d.className = 'tv-pick';
+    d.innerHTML = `<label class="block text-[10px] tracking-wider uppercase text-br-l dark:text-dk-mt mb-1 font-semibold" data-tvl="pickup">${esc(t('pickup'))}</label><select name="abholzeit" class="w-full bg-transparent border-b border-br/8 dark:border-dk-bd focus:border-gd outline-none py-2.5 text-sm dark:text-dk-tx">${['pickNow', 'pick15', 'pick30', 'pick60', 'pickOther'].map(k => `<option data-tvl="${k}" class="text-br">${esc(t(k))}</option>`).join('')}</select>`;
+    row.after(d);
+    const btn = $('button[type="submit"]', f);
+    if (btn) { const n = document.createElement('p'); n.className = 'text-[11px] text-br-l dark:text-dk-mt text-center mt-3'; n.setAttribute('data-tvl', 'payNote'); n.textContent = t('payNote'); btn.after(n); }
+  }
+
+  // ---------- App-Installation (PWA) ----------
+  let deferredPrompt = null, instBox = null, instMode = '', instReady = false;
+  const isStandalone = () => matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: minimal-ui)').matches || navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari\//.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox/.test(ua);
+  const dismissedRecently = () => { const v = +store.get('tv-inst-no') || 0; return Date.now() - v < 7 * 864e5; };
+  function fillInstall() {
+    if (!instBox) return;
+    const shareIco = '<svg class="tv-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+    const text = instMode === 'ios' ? esc(t('iosText')).replace('{share}', shareIco) : instMode === 'mac' ? esc(t('macText')) : esc(t('instText'));
+    instBox.innerHTML = `<img src="/assets/pwa/icon-192.png" alt=""><div class="min-w-0 pr-6"><h4>${esc(t('instTitle'))}</h4><p>${text}</p><div class="tv-inst-btns">${instMode === 'prompt' ? `<button type="button" class="tv-ok">${esc(t('instBtn'))}</button><button type="button" class="tv-no">${esc(t('instLater'))}</button>` : `<button type="button" class="tv-no">${esc(t('ok'))}</button>`}</div></div><button type="button" class="tv-x" aria-label="${esc(t('close'))}">${svg('x', 'w-5 h-5')}</button>`;
+  }
+  function hideInstall(remember) { if (instBox) instBox.classList.remove('show'); if (remember) store.set('tv-inst-no', String(Date.now())); }
+  function showInstall(mode, force) {
+    if (isStandalone() || location.pathname.startsWith('/admin')) return;
+    if (!force && dismissedRecently()) return;
+    instMode = mode;
+    if (!instBox) {
+      instBox = document.createElement('div'); instBox.className = 'tv-inst'; instBox.setAttribute('role', 'dialog'); instBox.setAttribute('aria-live', 'polite');
+      instBox.addEventListener('click', async e => {
+        if (e.target.closest('.tv-ok') && deferredPrompt) {
+          const p = deferredPrompt; deferredPrompt = null; hideInstall(false);
+          try { await p.prompt(); const r = await p.userChoice; if (r && r.outcome === 'dismissed') store.set('tv-inst-no', String(Date.now())); } catch (_) { }
+        } else if (e.target.closest('.tv-no') || e.target.closest('.tv-x')) hideInstall(true);
+      });
+      document.body.appendChild(instBox);
+    }
+    fillInstall(); requestAnimationFrame(() => instBox.classList.add('show'));
+  }
+  function initPWA() {
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => { }), { once: true });
+    }
+    // Android / Windows / ChromeOS (Chrome, Edge, Samsung Internet, Opera): echter Installationsdialog
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; if (instReady) showInstall('prompt'); updInstLinks(); });
+    addEventListener('appinstalled', () => { deferredPrompt = null; hideInstall(false); toast('✅ ' + t('installed')); store.set('tv-inst-no', String(Date.now() + 3650 * 864e5)); updInstLinks(); });
+    // nach 2,5 Sekunden anbieten
+    setTimeout(() => {
+      instReady = true;
+      if (deferredPrompt) showInstall('prompt');
+      else if (isIOS && !isStandalone()) showInstall('ios');
+      else if (isMacSafari && !isStandalone()) showInstall('mac');
+    }, 2500);
+    // „App installieren“ im Footer und im Handy-Menü (falls Hinweis weggeklickt wurde)
+    const addLink = (parent, cls) => { if (!parent || $('.tv-inst-link', parent)) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'tv-inst-link ' + cls; b.setAttribute('data-tvl', 'instLink'); b.textContent = t('instLink'); b.addEventListener('click', () => { if (typeof togMob === 'function' && $('#mobMenu.open')) togMob(); showInstall(deferredPrompt ? 'prompt' : isIOS ? 'ios' : isMacSafari ? 'mac' : 'prompt', true); }); parent.appendChild(b); };
+    const fl = $('footer [data-tr="fL"] + ul'); if (fl) { const li = document.createElement('li'); fl.appendChild(li); addLink(li, 'text-gd text-[12px] font-light hover:text-cr transition-colors'); }
+    addLink($('#mobMenu'), 'font-display text-xl text-gd mt-2');
+    updInstLinks();
+  }
+  function updInstLinks() { $$('.tv-inst-link').forEach(b => { b.style.display = (isStandalone() || !(deferredPrompt || isIOS || isMacSafari)) ? 'none' : ''; }); }
 
   // ---------- Start ----------
   async function start() {
@@ -427,6 +614,11 @@ ${C.reserveEmail ? `<a href="mailto:${esc(C.reserveEmail)}" class="border border
     if (!data) { try { const r = await fetch('/api/content', { cache: 'no-store' }); if (r.ok) data = await r.json(); } catch (_) { } }
     if (!data) data = { site: { brand: { logo: '/assets/logo.webp' }, images: { hero: [null, null, null, null, '/assets/img/tv-043.webp'], fallback: FALLBACK_IMG } }, posts: [] };
     try { apply(data); } catch (e) { console.warn('[TV-CMS]', e); }
+    // Erweiterungen 2026-11-29 – jede einzeln abgesichert, damit ein Fehler nichts anderes blockiert
+    const safe = (fn, ...a) => { try { fn(...a); } catch (e) { console.warn('[TV-CMS]', fn.name, e); } };
+    safe(initLang); safe(orderExtras); safe(heroSwipe); safe(actionBar, (data && data.site) || {}); safe(ariaLabels); safe(initPWA); safe(enhanceImgs);
+    safe(() => { let tm; new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => { enhanceImgs(); ariaLabels(); }, 120); }).observe(document.body, { childList: true, subtree: true }); });
+    fastLoader();
     sweepBroken(); setTimeout(sweepBroken, 2500); setTimeout(sweepBroken, 6000);
     // Deep-Link auf Beitrag
     if (location.hash && location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView({ block: 'start' }), 1200); }

@@ -32,3 +32,116 @@
 }
 /* Hero-Untertitel besser lesbar */
 #heroC p{text-shadow:0 1px 12px rgba(0,0,0,.65)}
+
+/* ===================== Profi-Optimierung 2026-11-29 ===================== */
+/* iPhone: echte Bildschirmhöhe (ohne Adressleiste), Kerbe/Home-Balken */
+.slider-wrap{height:100vh;height:100svh}
+@media (max-width:767px){.slider-wrap{min-height:560px}}
+#nav{padding-top:env(safe-area-inset-top)}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+/* iPhone zoomt bei Eingabefeldern < 16px -> verhindern */
+@media (max-width:1023px){input,select,textarea{font-size:16px!important}}
+
+/* Hero: auf dem Handy keine Pfeile über dem Text (Wischen stattdessen), Text besser lesbar */
+@media (max-width:767px){
+  #hero .s-arr{display:none}
+  #heroC [data-tr="hD"]{color:rgba(255,255,255,.85)}
+  #hero .slide-ov{background:linear-gradient(180deg,rgba(13,11,9,.55) 0%,rgba(13,11,9,.35) 40%,rgba(13,11,9,.75) 100%)!important}
+}
+#hero .s-dot{position:relative}
+#hero .s-dot::after{content:"";position:absolute;inset:-12px}
+
+/* Große Bildschirme: alles etwas größer statt leerer Ränder */
+@media (min-width:1600px){html{font-size:17px}}
+@media (min-width:1900px){html{font-size:18px}}
+@media (min-width:2400px){html{font-size:20px}}
+
+/* Einheitliche, ruhigere Abstände auf Handy/Tablet */
+@media (max-width:767px){
+  section.py-24,section.py-20{padding-top:4rem!important;padding-bottom:4rem!important}
+  .mb-16{margin-bottom:2.5rem}
+  .mb-14{margin-bottom:2.25rem}
+}
+@media (min-width:768px) and (max-width:1023px){section.md\:py-32{padding-top:5.5rem!important;padding-bottom:5.5rem!important}}
+
+/* Kleine Beschriftungen lesbar machen */
+@media (max-width:1023px){
+  .text-\[7px\]{font-size:9px!important}
+  .text-\[8px\]{font-size:10px!important}
+  .text-\[9px\]{font-size:10.5px!important}
+  .text-\[10px\]{font-size:11px!important}
+}
+
+/* Speisekarte: Handy 2 Spalten, Bestellknopf auf Touch-Geräten immer sichtbar */
+@media (max-width:639px){
+  #mGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  #mGrid .mc img{aspect-ratio:1/1}
+  #mGrid .mc > div:last-child{flex-direction:column;gap:2px}
+  #mGrid .mc h3{font-size:14px;line-height:1.25}
+  #mGrid .mc p{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #mGrid .mc .mb-4{margin-bottom:.6rem}
+}
+@media (min-width:640px) and (max-width:1023px){#mGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}}
+@media (hover:none){
+  #mGrid .mc .absolute.bottom-3{opacity:1!important;transform:none!important;left:8px;right:8px;bottom:8px}
+  #mGrid .mc .absolute.bottom-3 button{min-height:40px;font-size:11px}
+}
+
+/* Prozess (Zeitleiste) auf dem Handy kompakter */
+@media (max-width:767px){
+  #process .tl-item{margin-bottom:2.25rem!important;gap:1rem!important}
+  #process .tl-item img{max-height:190px;width:100%;object-fit:cover}
+  #process .tl-line,#process .tl-dot{display:none}
+  #process .tl-item > div{width:100%;text-align:left!important}
+}
+
+/* Galerie: „Mehr anzeigen“ */
+.tv-gal:not(.tv-gal-all) .tv-gal-item.tv-x6{display:none}
+@media (min-width:640px){.tv-gal:not(.tv-gal-all) .tv-gal-item.tv-x6{display:block}.tv-gal:not(.tv-gal-all) .tv-gal-item.tv-x9{display:none}}
+@media (min-width:1024px){.tv-gal:not(.tv-gal-all) .tv-gal-item.tv-x9{display:block}.tv-gal:not(.tv-gal-all) .tv-gal-item.tv-x12{display:none}}
+.tv-gal.tv-gal-all + .tv-more{display:none!important}
+
+/* Tippflächen ≥ 44 px */
+.lb{min-width:40px;min-height:40px}
+footer ul a,footer ul button{display:inline-flex;align-items:center;min-height:34px}
+#contact a[href^="mailto"],#contact a[href^="tel"],#contact a[href*="instagram"]{display:inline-block;padding:10px 4px}
+#faq .faq-q{min-height:52px}
+#btt{width:48px;height:48px}
+
+/* Tastatur-Fokus sichtbar, Kontrast */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible{outline:2px solid #D4AF37;outline-offset:3px;border-radius:6px}
+.text-dk-mt\/40{color:rgba(138,126,110,.75)!important}
+.text-cr-d\/40{color:rgba(240,232,222,.7)!important}
+.text-white\/25{color:rgba(255,255,255,.45)!important}
+
+/* Bewertungen: kompakte Google-Karte */
+#reviews.tv-rv-compact{padding-top:4.5rem!important;padding-bottom:4.5rem!important}
+.tv-rating-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 28px;max-width:640px;margin:0 auto;padding:22px 26px;border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(201,169,110,.25)}
+.tv-rating-num{font-family:"Playfair Display",serif;font-size:52px;line-height:1;font-weight:700;color:#C9A96E}
+.tv-rating-stars{color:#D4AF37;letter-spacing:2px;font-size:18px}
+
+/* Doppelten Standort-Bereich ausblenden (zusammengelegt mit Öffnungszeiten) */
+.tv-merged{display:none!important}
+
+/* Mobile Aktionsleiste unten */
+.tv-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(13,11,9,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(201,169,110,.2);transform:translateY(110%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.tv-bar.show{transform:none}
+.tv-bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#E8DCC8;border:1px solid rgba(201,169,110,.3)}
+.tv-bar a.tv-main{background:#C9A96E;color:#1A110A;border-color:#C9A96E}
+@media (max-width:767px){.tv-bar{display:flex}body.tv-has-bar{padding-bottom:calc(70px + env(safe-area-inset-bottom))}body.tv-has-bar #btt{bottom:calc(84px + env(safe-area-inset-bottom))!important}}
+
+/* App-Installation */
+.tv-inst{position:fixed;z-index:400;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:440px;margin:0 auto;display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:20px;background:#1A110A;color:#F0E8DE;border:1px solid rgba(201,169,110,.35);box-shadow:0 24px 60px rgba(0,0,0,.45);transform:translateY(140%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.tv-inst.show{transform:none;opacity:1}
+.tv-inst img{width:56px;height:56px;border-radius:14px;flex:none}
+.tv-inst h4{font-family:"Playfair Display",serif;font-weight:700;font-size:17px;color:#fff;margin-bottom:2px}
+.tv-inst p{font-size:13px;line-height:1.45;color:rgba(240,232,222,.8)}
+.tv-inst .tv-inst-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tv-inst button{min-height:42px;padding:0 18px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tv-inst .tv-ok{background:#C9A96E;color:#1A110A}
+.tv-inst .tv-no{border:1px solid rgba(240,232,222,.25);color:#F0E8DE}
+.tv-inst .tv-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:rgba(240,232,222,.6)}
+.tv-inst svg.tv-share{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin:0 2px;color:#C9A96E}
+@media (min-width:768px){.tv-inst{left:auto;right:24px;bottom:24px;margin:0}}
+@media (max-width:767px){body.tv-has-bar .tv-inst{bottom:calc(80px + env(safe-area-inset-bottom))}}
+@media (prefers-reduced-motion:reduce){.tv-inst,.tv-bar{transition:none}}

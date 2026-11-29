@@ -1,0 +1,90 @@
+{
+ "id": "/",
+ "name": "The Visit Coffee Roastery",
+ "short_name": "The Visit",
+ "description": "Hand-roasted specialty coffee, breakfast, lunch & wine bar in Berlin-Kreuzberg.",
+ "lang": "en",
+ "dir": "ltr",
+ "start_url": "/?lang=en&source=pwa",
+ "scope": "/",
+ "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
+ "background_color": "#0D0B09",
+ "theme_color": "#1A110A",
+ "categories": [
+  "food",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "/assets/pwa/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/pwa/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/assets/pwa/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/assets/pwa/shot-mobile.webp",
+   "sizes": "430x932",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "The Visit Coffee Roastery"
+  },
+  {
+   "src": "/assets/pwa/shot-desktop.webp",
+   "sizes": "1366x768",
+   "type": "image/webp",
+   "form_factor": "wide",
+   "label": "The Visit Coffee Roastery"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Menu",
+   "url": "/?lang=en#menu",
+   "icons": [
+    {
+     "src": "/assets/pwa/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "News",
+   "url": "/?lang=en#aktuelles",
+   "icons": [
+    {
+     "src": "/assets/pwa/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Opening hours",
+   "url": "/?lang=en#oeffnungszeiten",
+   "icons": [
+    {
+     "src": "/assets/pwa/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}
