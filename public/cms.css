@@ -149,3 +149,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .tv-bar a{padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.04em;font-size:clamp(10px,2.9vw,11.5px)}
 .tv-bar a.tv-main{flex:1.25}
 @media (max-width:400px){.tv-bar a svg{display:none}}
+/* weitere Tippflächen */
+.md-bx button[onclick="closeMd()"]{width:44px;height:44px}
+footer .pt-6 button{min-height:40px;padding:0 6px}
+.tv-inst-link{min-height:40px;display:inline-flex;align-items:center}
+@media (hover:none){.m-cat{min-height:40px}#mobBtn{min-width:44px;min-height:44px}}
